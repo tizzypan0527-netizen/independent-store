@@ -1,0 +1,16 @@
+{
+  "name": "store",
+  "version": "1.0.0",
+  "description": "独立站：Next.js 前台/后台 + Express + SQLite",
+  "private": true,
+  "scripts": {
+    "dev:backend": "cd backend && pnpm dev",
+    "dev:frontend": "cd frontend && pnpm dev",
+    "build": "cd frontend && pnpm build",
+    "start:backend": "cd backend && pnpm start",
+    "start:frontend": "cd frontend && pnpm start",
+    "typecheck": "cd backend && pnpm typecheck && cd ../frontend && pnpm typecheck"
+  },
+  "keywords": ["ecommerce", "nextjs", "express", "sqlite"],
+  "license": "MIT"
+}

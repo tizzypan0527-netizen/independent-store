@@ -1,0 +1,180 @@
+/* 阶段 6/7：数据分析与折扣码页面专用样式 */
+
+/* 分段按钮（时间范围、指标切换） */
+.admin .a-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.admin .a-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.admin .a-seg button.is-active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* KPI 卡片 */
+.admin .a-kpi {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.admin .a-kpi-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin .a-kpi-value {
+  font-size: clamp(20px, 3vw, 26px);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin .a-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin .a-delta.is-up { color: #2fbf71; }
+.admin .a-delta.is-down { color: #ef6b6b; }
+.admin .a-delta.is-flat { color: var(--muted); }
+
+/* 柱状图：用 flex + 百分比高度，不引入图表库 */
+.admin .a-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 170px;
+  padding: 10px 2px 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.admin .a-chart-col {
+  flex: 1 1 0;
+  min-width: 6px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.admin .a-chart-bar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 2px 2px;
+  /* 后台没有 --accent-2，用单色 + 透明度，别让整条声明失效 */
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+.admin .a-chart-bar.is-zero {
+  background: var(--border-strong);
+  opacity: 0.5;
+}
+
+.admin .a-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 转化漏斗 */
+.admin .a-funnel {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin .a-funnel li {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 48px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.admin .a-funnel-label { color: var(--muted); }
+
+.admin .a-funnel-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.admin .a-funnel-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.85;
+  transition: width 0.3s;
+}
+
+.admin .a-funnel-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 卡片标题行 */
+.admin .a-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.admin .a-card-head h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* 折扣码表格里的码用等宽字，方便核对 */
+.admin code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.admin .a-coupon-form {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.admin .a-coupon-form .is-wide { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+  .admin .a-chart { height: 130px; }
+  .admin .a-funnel li { grid-template-columns: 52px minmax(0, 1fr) 40px; }
+  .admin .a-seg button { padding: 6px 10px; font-size: 12px; }
+}

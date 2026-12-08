@@ -1,0 +1,107 @@
+<view class="wrap">
+  <!-- 下单成功 -->
+  <block wx:if="{{success}}">
+    <view class="card" style="text-align:center;">
+      <view class="title">Thank you for your order!</view>
+      <view class="muted" style="margin-top:8rpx;">Order number</view>
+      <view class="price" style="font-size:36rpx;margin-top:6rpx;">{{success.number}}</view>
+      <view class="muted" style="margin-top:8rpx;">Total: {{currency}} {{success.total}}</view>
+      <view class="muted" style="margin-top:12rpx;">We emailed a confirmation to {{success.email}}.</view>
+
+      <view wx:if="{{onlineOnly}}" class="card" style="background:#161d2b;margin-top:16rpx;text-align:left;">
+        <view class="muted">This payment method has to be completed on our website. Open your order page in a browser and pay there — your order is already reserved.</view>
+      </view>
+
+      <button class="btn btn-ghost" bindtap="copyNumber">Copy order number</button>
+      <button class="btn" bindtap="goHome">Keep shopping</button>
+    </view>
+  </block>
+
+  <!-- 结账表单 -->
+  <block wx:else>
+    <view wx:if="{{error}}" class="error" style="margin-bottom:16rpx;">{{error}}</view>
+
+    <view class="card">
+      <view class="title" style="font-size:28rpx;margin-bottom:12rpx;">Contact details</view>
+      <view class="field">
+        <view class="muted">Email *</view>
+        <input class="input" data-field="email" value="{{form.email}}" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="muted">Full name *</view>
+        <input class="input" data-field="name" value="{{form.name}}" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="muted">Phone</view>
+        <input class="input" type="number" data-field="phone" value="{{form.phone}}" bindinput="onInput" />
+      </view>
+      <view class="field" style="margin-bottom:0;">
+        <view class="muted">Company</view>
+        <input class="input" data-field="company" value="{{form.company}}" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title" style="font-size:28rpx;margin-bottom:12rpx;">Shipping address</view>
+      <view class="field">
+        <view class="muted">Address *</view>
+        <input class="input" data-field="address1" value="{{form.address1}}" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="muted">City *</view>
+        <input class="input" data-field="city" value="{{form.city}}" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="muted">State / Province</view>
+        <input class="input" data-field="state" value="{{form.state}}" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="muted">Postal code *</view>
+        <input class="input" data-field="postalCode" value="{{form.postalCode}}" bindinput="onInput" />
+      </view>
+      <view class="field" style="margin-bottom:0;">
+        <view class="muted">Country *</view>
+        <input class="input" data-field="country" value="{{form.country}}" bindinput="onInput" placeholder="e.g. United States" />
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{config}}">
+      <view class="title" style="font-size:28rpx;margin-bottom:12rpx;">Payment method</view>
+      <view wx:for="{{config.paymentMethods}}" wx:key="id" class="row" style="padding:16rpx 0;border-bottom:1rpx solid rgba(255,255,255,0.08);" data-id="{{item.id}}" bindtap="pickPayment">
+        <view class="grow">
+          <view>{{item.label}}</view>
+          <view class="muted">{{item.description}}</view>
+        </view>
+        <view style="width:40rpx;text-align:center;">{{payment === item.id ? '●' : '○'}}</view>
+      </view>
+      <view wx:if="{{!config.paymentMethods.length}}" class="muted">No payment method is configured.</view>
+    </view>
+
+    <view class="card">
+      <view class="muted">Order note</view>
+      <textarea class="input" style="height:140rpx;" data-field="note" value="{{form.note}}" bindinput="onInput" />
+    </view>
+
+    <view class="card">
+      <view class="muted">Discount code</view>
+      <view class="row" style="margin-top:10rpx;">
+        <input class="input grow" style="margin-top:0;" value="{{couponInput}}" bindinput="onCouponInput" placeholder="Enter code" />
+        <button class="btn" style="width:180rpx;margin-top:0;" size="mini" bindtap="applyCoupon" disabled="{{couponBusy}}">{{couponBusy ? '…' : 'Apply'}}</button>
+      </view>
+      <view wx:if="{{coupon}}" class="muted" style="margin-top:8rpx;">Code {{coupon.code}} applied. <text bindtap="removeCoupon" style="color:#38bdf8;">Remove</text></view>
+      <view wx:if="{{couponError}}" class="error">{{couponError}}</view>
+    </view>
+
+    <view class="card">
+      <view class="row"><text class="muted">Items</text><text>{{lines.length}}</text></view>
+      <view class="row" style="margin-top:10rpx;"><text class="muted">Subtotal</text><text>{{currency}} {{subtotal}}</text></view>
+      <view wx:if="{{discount > 0}}" class="row" style="margin-top:10rpx;"><text class="muted">Discount</text><text>−{{currency}} {{discount}}</text></view>
+      <view class="row" style="margin-top:10rpx;"><text class="muted">Shipping</text><text>{{shipping === 0 ? 'Free' : currency + ' ' + shipping}}</text></view>
+      <view class="row" style="margin-top:14rpx;">
+        <text class="title" style="font-size:30rpx;">Total</text>
+        <text class="price">{{currency}} {{total}}</text>
+      </view>
+      <button class="btn" bindtap="submit" disabled="{{busy}}">{{busy ? 'Placing order…' : 'Place order'}}</button>
+    </view>
+  </block>
+</view>

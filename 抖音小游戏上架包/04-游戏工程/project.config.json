@@ -1,0 +1,11 @@
+{
+  "appid": "【创建小游戏后,把平台给的 AppID 填在这里】",
+  "projectname": "tap-lit-tile",
+  "compileType": "game",
+  "setting": {
+    "es6": true,
+    "minified": false,
+    "urlCheck": false,
+    "postcss": false
+  }
+}

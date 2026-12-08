@@ -1,0 +1,22 @@
+name = "store-api"
+main = "src/worker.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "store"
+database_id = ""   # run: wrangler d1 create store  — then paste the id here
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "store-uploads"
+
+[triggers]
+crons = ["0 * * * *"]   # hourly: alerts + backup check + payment reminders
+
+[vars]
+NODE_ENV = "production"
+
+# Secrets — set via: wrangler secret put JWT_SECRET
+# JWT_SECRET = "<set via wrangler secret>"

@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/product/product",
+    "pages/cart/cart",
+    "pages/checkout/checkout"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#05070c",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "Shop",
+    "backgroundColor": "#05070c",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8b95a5",
+    "selectedColor": "#38bdf8",
+    "backgroundColor": "#0a0d12",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "Shop" },
+      { "pagePath": "pages/cart/cart", "text": "Cart" }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

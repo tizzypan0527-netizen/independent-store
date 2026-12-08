@@ -1,0 +1,7 @@
+name = "store-web"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = ".vercel/output/static"
+
+[vars]
+BACKEND_URL = "https://store-api.tizzypan0527.workers.dev"
+NODE_ENV = "production"

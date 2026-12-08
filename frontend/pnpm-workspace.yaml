@@ -1,0 +1,10 @@
+# Tiptap 各扩展必须共用同一份 core/pm，否则类型和运行时都会出问题
+overrides:
+  '@tiptap/core': 2.27.3
+  '@tiptap/pm': 2.27.3
+
+minimumReleaseAgeExclude: []
+
+allowBuilds:
+  esbuild: false
+  workerd: false

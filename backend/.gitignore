@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+# 数据库、JWT 密钥、初始密码文件和上传文件都不进 git
+data/
+uploads/

@@ -1,0 +1,40 @@
+<view class="wrap">
+  <view wx:if="{{!lines.length}}" class="card" style="text-align:center;">
+    <view class="muted">Your cart is empty.</view>
+    <button class="btn" bindtap="goShopping">Browse products</button>
+  </view>
+
+  <block wx:else>
+    <view wx:for="{{lines}}" wx:key="slug" class="card">
+      <view class="row">
+        <image wx:if="{{item.image}}" class="thumb" src="{{item.image}}" mode="aspectFill" />
+        <view class="grow" style="margin-left:20rpx;">
+          <view class="title" style="font-size:28rpx;">{{item.name}}</view>
+          <view class="muted">USD {{item.price}} each</view>
+          <view class="row" style="margin-top:12rpx;">
+            <button class="btn btn-ghost" style="width:80rpx;margin-top:0;" size="mini" data-slug="{{item.slug}}" data-delta="-1" bindtap="changeQty">−</button>
+            <text style="width:70rpx;text-align:center;">{{item.qty}}</text>
+            <button class="btn btn-ghost" style="width:80rpx;margin-top:0;" size="mini" data-slug="{{item.slug}}" data-delta="1" bindtap="changeQty">+</button>
+          </view>
+        </view>
+        <view style="text-align:right;">
+          <view class="price" style="font-size:26rpx;">USD {{item.price * item.qty}}</view>
+          <view class="muted" style="margin-top:12rpx;" data-slug="{{item.slug}}" bindtap="removeLine">Remove</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <text class="muted">Items</text>
+        <text>{{count}}</text>
+      </view>
+      <view class="row" style="margin-top:12rpx;">
+        <text class="title" style="font-size:30rpx;">Subtotal</text>
+        <text class="price">USD {{total}}</text>
+      </view>
+      <view class="muted" style="margin-top:8rpx;">Shipping is calculated at checkout.</view>
+      <button class="btn" bindtap="goCheckout">Checkout</button>
+    </view>
+  </block>
+</view>

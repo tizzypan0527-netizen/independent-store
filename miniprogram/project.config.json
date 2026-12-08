@@ -1,0 +1,17 @@
+{
+  "name": "store-miniprogram",
+  "appid": "touristappid",
+  "description": "微信小程序版店铺（调用同一套 API）。把 appid 换成你自己的，并在 utils/api.js 里改成你的 https 域名。",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "libVersion": "3.5.0",
+  "projectname": "store-miniprogram"
+}

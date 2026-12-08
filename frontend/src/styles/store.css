@@ -1,0 +1,377 @@
+/* 前台店铺样式：浅色主题（配色取自小米官网：白底 / #fafafa 区块 / #ff6700 强调色） */
+.store {
+  --bg: #ffffff;
+  --bg-2: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f7f7f8;
+  --surface-3: #efeff1;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  /* 小米橙：主按钮、价格、强调 */
+  --accent: #ff6700;
+  --accent-2: #ff8a3d;
+  --danger: #e5484d;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --focus: #ff6700;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --wrap: 1240px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --section: clamp(48px, 8vw, 96px);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.store main {
+  flex: 1;
+}
+
+.store .wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.store .section {
+  padding: var(--section) 0;
+}
+
+.store .section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.store .section-head h2 {
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.store .muted {
+  color: var(--muted);
+}
+
+.store .link {
+  color: var(--accent);
+}
+
+.store .link:hover {
+  color: var(--accent-2);
+}
+
+/* 按钮：白底毛玻璃 + 小米橙主按钮 */
+.store .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(0, 0, 0, 0.06);
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.store .btn:hover {
+  background: var(--glass-strong);
+  border-color: rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.store .btn-primary {
+  background: #ff6700;
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 22px rgba(255, 103, 0, 0.3);
+}
+
+.store .btn-primary:hover {
+  background: #ff7a1f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 28px rgba(255, 103, 0, 0.36);
+}
+
+.store .btn-ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+.store .btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.store .btn:disabled {
+  opacity: 0.5;
+  transform: none;
+}
+
+/* 顶栏：白色毛玻璃，滚动时内容从下面透出来 */
+.store .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.store .site-header .wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+}
+
+.store .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.store .brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.store .brand img {
+  height: 34px;
+  width: auto;
+}
+
+/* 前台焦点环用小米橙，和按钮一致 */
+.store :focus-visible {
+  outline-color: var(--focus);
+}
+
+.store .nav {
+  display: flex;
+  gap: 22px;
+  margin-right: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.store .nav a {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.store .nav a:hover {
+  color: var(--text);
+}
+
+.store .cart-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.store .cart-link:hover {
+  background: var(--surface-2);
+}
+
+.store .cart-count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .store .site-header .wrap {
+    gap: 14px;
+  }
+  .store .nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+}
+
+/* ── 草稿预览提示条（只在 ?preview= 打开时出现） ── */
+.store .preview-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px clamp(16px, 4vw, 48px);
+  background: #fff4d6;
+  border-bottom: 1px solid #f0d79a;
+  color: #6b4a00;
+  font-size: 14px;
+}
+.store .preview-banner strong {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #6b4a00;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.store .preview-banner a {
+  margin-left: auto;
+  color: #6b4a00;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ── 顶部促销通栏 ── */
+.store .announcement {
+  padding: 9px clamp(16px, 4vw, 48px);
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+.store .announcement a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── 商品评价 ── */
+.store .reviews {
+  margin-top: var(--section);
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.store .reviews-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.store .reviews-head h2 { margin: 0 0 6px; }
+.store .reviews-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.store .stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--accent);
+}
+.store .stars .is-off { color: var(--border); }
+.store .reviews-message {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 14px;
+}
+.store .reviews-message.is-error { color: #b42318; }
+.store .review-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.store .review-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.store .review-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.store .review-form input,
+.store .review-form select,
+.store .review-form textarea {
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+.store .review-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.store .review-list {
+  display: grid;
+  gap: 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.store .review-list li {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.store .review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.store .review-verified {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-3, var(--surface-2));
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.store .review-reply {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  font-size: 14px;
+}

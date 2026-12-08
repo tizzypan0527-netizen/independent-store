@@ -1,0 +1,31 @@
+<view class="wrap">
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+
+  <view wx:if="{{loading}}" class="muted">Loading products…</view>
+
+  <view wx:elif="{{!products.length}}" class="card">
+    <text class="muted">No products yet. Add products in the admin panel.</text>
+  </view>
+
+  <view wx:for="{{products}}" wx:key="slug" class="card" bindtap="openProduct" data-slug="{{item.slug}}">
+    <view class="row">
+      <image wx:if="{{item.images[0]}}" class="thumb" src="{{item.images[0]}}" mode="aspectFill" />
+      <view wx:else class="thumb" style="display:flex;align-items:center;justify-content:center;color:#3a4150;font-size:40rpx;">🛍</view>
+      <view class="grow" style="margin-left:20rpx;">
+        <view class="title clamp-2">{{item.name}}</view>
+        <view class="muted clamp-2">{{item.shortDescription}}</view>
+        <view class="row" style="margin-top:8rpx;">
+          <text class="price">{{currency}} {{item.price}}</text>
+          <text wx:if="{{item.compareAtPrice}}" class="muted" style="text-decoration:line-through;">{{item.compareAtPrice}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="row" style="margin-top:12rpx;">
+      <text class="muted" wx:if="{{item.stock <= 0}}" style="color:#f87171;">Out of stock</text>
+      <text class="muted" wx:else>In stock: {{item.stock}}</text>
+      <button class="btn" style="width:220rpx;margin-top:0;" size="mini" catchtap="addToCart" data-slug="{{item.slug}}">Add to cart</button>
+    </view>
+  </view>
+
+  <view class="muted" wx:if="{{cartCount > 0}}" style="text-align:center;">{{cartCount}} item(s) in cart — open the Cart tab to check out.</view>
+</view>
